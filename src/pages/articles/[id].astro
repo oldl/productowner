@@ -1,0 +1,52 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Change from '../../components/Change.astro';
+import site from '../../data/site.json';
+import { formatDate, getArticles, readingTime, themeById } from '../../lib/articles';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => ({
+    params: { id: article.id },
+    props: {
+      article,
+      related: [
+        ...articles.filter((a) => a.id !== article.id && a.data.theme === article.data.theme),
+        ...articles.filter((a) => a.data.theme !== article.data.theme),
+      ].slice(0, 3),
+    },
+  }));
+}
+
+const { article, related } = Astro.props;
+const { data } = article;
+const { Content } = await render(article);
+const theme = themeById(data.theme);
+---
+<Base title={data.title} description={data.description} type="article">
+  <article class="article">
+    <div class="page-head">
+      <p class="meta">
+        <a href={`/themes/${theme.id}/`}>{theme.nom}</a>
+        <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
+        <span>{readingTime(article.body)} min de lecture</span>
+        <span>{site.auteur}</span>
+      </p>
+      <h1>{data.title}</h1>
+      <p class="lead">{data.description}</p>
+    </div>
+    <Change avant={data.avant} apres={data.apres} />
+    <div class="prose"><Content /></div>
+    {data.sources.length > 0 && (
+      <section class="sources">
+        <h2>Sources</h2>
+        <ul>{data.sources.map((s) => <li><a href={s.url} rel="noopener">{s.titre}</a></li>)}</ul>
+      </section>
+    )}
+    <aside class="related">
+      <h2>À lire ensuite</h2>
+      <ul>{related.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>)}</ul>
+    </aside>
+  </article>
+</Base>

@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import themes from '../../data/themes.json';
+import { getArticles } from '../../lib/articles';
+const articles = await getArticles();
+const count = (id: string) => articles.filter((a) => a.data.theme === id).length;
+---
+<Base title="Thèmes" description="Les sept thèmes du blog.">
+  <div class="page-head"><h1>Thèmes</h1></div>
+  <ul class="posts">
+    {themes.map((t) => (
+      <li>
+        <h2><a href={`/themes/${t.id}/`}>{t.nom}</a></h2>
+        <p>{t.description}</p>
+        <p class="meta">{count(t.id)} article{count(t.id) > 1 ? 's' : ''}</p>
+      </li>
+    ))}
+  </ul>
+</Base>

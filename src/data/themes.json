@@ -1,0 +1,9 @@
+[
+  { "id": "role", "nom": "Rôle et posture", "description": "Ce que devient la responsabilité du Product Owner quand produire coûte moins cher." },
+  { "id": "discovery", "nom": "Discovery", "description": "Recherche utilisateur, synthèse, hypothèses et décisions d'investissement." },
+  { "id": "delivery", "nom": "Delivery", "description": "Backlog, spécifications, prototypes et travail avec des agents de code." },
+  { "id": "produits-ia", "nom": "Produits IA", "description": "Concevoir des fonctionnalités dont la réponse varie : évaluation, coûts, erreurs." },
+  { "id": "mesure", "nom": "Données et mesure", "description": "Indicateurs de valeur, de qualité et de coût." },
+  { "id": "gouvernance", "nom": "Gouvernance", "description": "AI Act, RGPD, transparence et responsabilité des décisions." },
+  { "id": "carriere", "nom": "Compétences et carrière", "description": "Passer de Product Owner à Product Manager outillé par l'IA." }
+]

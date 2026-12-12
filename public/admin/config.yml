@@ -1,0 +1,92 @@
+backend:
+  name: github
+  repo: oldl/productowner
+  branch: main
+
+# En local (npm run cms), les fichiers sont écrits directement sur le disque, sans connexion.
+local_backend: true
+
+locale: fr
+site_url: https://productowner.tech
+media_folder: public/uploads
+public_folder: /uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: articles
+    label: Articles
+    label_singular: Article
+    folder: src/content/articles
+    create: true
+    slug: '{{slug}}'
+    sortable_fields: [date, title, theme]
+    summary: '{{title}} — {{theme}}'
+    fields:
+      - { label: Titre, name: title, widget: string }
+      - { label: Résumé, name: description, widget: text, hint: 'Une ou deux phrases. Sert aussi pour Google et les partages.' }
+      - label: Thème
+        name: theme
+        widget: select
+        # Les valeurs doivent correspondre à src/data/themes.json
+        options:
+          - { label: Rôle et posture, value: role }
+          - { label: Discovery, value: discovery }
+          - { label: Delivery, value: delivery }
+          - { label: Produits IA, value: produits-ia }
+          - { label: Données et mesure, value: mesure }
+          - { label: Gouvernance, value: gouvernance }
+          - { label: Compétences et carrière, value: carriere }
+      - { label: Date, name: date, widget: datetime, date_format: 'DD/MM/YYYY', time_format: false, format: 'YYYY-MM-DD' }
+      - { label: Avant, name: avant, widget: string, hint: 'La pratique d''avant, en une phrase.' }
+      - { label: Avec l'IA, name: apres, widget: string, hint: 'La pratique qui la remplace, en une phrase.' }
+      - { label: Article à la une, name: une, widget: boolean, default: false, required: false }
+      - { label: Brouillon, name: draft, widget: boolean, default: true, required: false }
+      - { label: Texte, name: body, widget: markdown }
+      - label: Sources
+        name: sources
+        widget: list
+        required: false
+        fields:
+          - { label: Titre, name: titre, widget: string }
+          - { label: Adresse, name: url, widget: string }
+
+  - name: reglages
+    label: Réglages et pages
+    files:
+      - name: site
+        label: Accueil
+        file: src/data/site.json
+        fields:
+          - { label: Nom du site, name: titre, widget: string }
+          - { label: Accroche, name: accroche, widget: string, hint: 'Entourer un mot d''astérisques pour le mettre en valeur : *décision*' }
+          - { label: Introduction, name: introduction, widget: text }
+          - { label: Auteur, name: auteur, widget: string }
+      - name: a-propos
+        label: À propos
+        file: src/content/pages/a-propos.md
+        fields:
+          - { label: Titre, name: title, widget: string }
+          - { label: Résumé, name: description, widget: string }
+          - { label: Texte, name: body, widget: markdown }
+      - name: ressources
+        label: Ressources
+        file: src/data/ressources.json
+        fields:
+          - { label: Introduction, name: introduction, widget: text }
+          - label: Groupes
+            name: groupes
+            widget: list
+            fields:
+              - { label: Nom du groupe, name: nom, widget: string }
+              - label: Liens
+                name: liens
+                widget: list
+                fields:
+                  - { label: Titre, name: titre, widget: string }
+                  - { label: Auteur, name: auteur, widget: string }
+                  - { label: Adresse, name: url, widget: string, required: false }
+                  - { label: Langue, name: langue, widget: string }
+                  - { label: Pourquoi le lire, name: pourquoi, widget: text }

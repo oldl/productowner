@@ -1,0 +1,8 @@
+---
+interface Props { avant: string; apres: string }
+const { avant, apres } = Astro.props;
+---
+<dl class="change">
+  <div class="del"><dt><span aria-hidden="true">−</span><span class="sr">Avant</span></dt><dd>{avant}</dd></div>
+  <div class="add"><dt><span aria-hidden="true">+</span><span class="sr">Avec l'IA</span></dt><dd>{apres}</dd></div>
+</dl>

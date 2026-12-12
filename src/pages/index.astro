@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleList from '../components/ArticleList.astro';
+import { getArticles } from '../lib/articles';
+
+const all = await getArticles();
+// L'article à la une ouvre la liste
+const articles = [...all].sort((a, b) => Number(b.data.une) - Number(a.data.une));
+---
+<Base home>
+  <h2 class="sr">Articles</h2>
+  <ArticleList articles={articles} />
+</Base>

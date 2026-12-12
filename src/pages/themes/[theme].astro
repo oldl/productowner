@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import themes from '../../data/themes.json';
+import { getArticles } from '../../lib/articles';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return themes.map((t) => ({
+    params: { theme: t.id },
+    props: { t, articles: articles.filter((a) => a.data.theme === t.id) },
+  }));
+}
+const { t, articles } = Astro.props;
+---
+<Base title={t.nom} description={t.description}>
+  <div class="page-head"><h1>{t.nom}</h1><p class="lead">{t.description}</p></div>
+  {articles.length > 0
+    ? <ArticleList articles={articles} />
+    : <p>Aucun article publié sur ce thème. <a href="/articles/">Voir tous les articles</a>.</p>}
+</Base>

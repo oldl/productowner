@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import data from '../data/ressources.json';
+---
+<Base title="Ressources" description={data.introduction}>
+  <article class="article">
+    <div class="page-head"><h1>Ressources</h1></div>
+    <div class="prose">
+      <p>{data.introduction}</p>
+      {data.groupes.map((g) => (
+        <section>
+          <h2>{g.nom}</h2>
+          <ul>
+            {g.liens.map((l) => (
+              <li>
+                {l.url
+                  ? <a href={l.url} rel="noopener" hreflang={l.langue.slice(0, 2).toLowerCase()}>{l.titre}</a>
+                  : <cite>{l.titre}</cite>}
+                {' '}· {l.auteur} · {l.langue}<br />{l.pourquoi}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <p>Une partie des fondamentaux vient de la liste <a href="https://github.com/dend/awesome-product-management" rel="noopener">awesome-product-management</a>.</p>
+    </div>
+  </article>
+</Base>

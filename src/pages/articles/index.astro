@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import { getArticles } from '../../lib/articles';
+const articles = await getArticles();
+---
+<Base title="Articles" description="Tous les articles sur le métier de Product Owner à l'ère de l'IA.">
+  <div class="page-head"><h1>Articles</h1></div>
+  <ArticleList articles={articles} />
+</Base>

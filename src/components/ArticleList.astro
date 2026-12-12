@@ -1,0 +1,20 @@
+---
+import Change from './Change.astro';
+import { formatDate, readingTime, type Article } from '../lib/articles';
+interface Props { articles: Article[] }
+const { articles } = Astro.props;
+---
+<ul class="posts">
+  {articles.map((a, i) => (
+    <li>
+      <p class="meta">
+        <span>{String(i + 1).padStart(2, '0')} · {a.data.theme}.md</span>
+        <time datetime={a.data.date.toISOString().slice(0, 10)}>{formatDate(a.data.date)}</time>
+        <span>{readingTime(a.body)} min</span>
+        {a.data.draft && <span>Brouillon</span>}
+      </p>
+      <h2><a href={`/articles/${a.id}/`}>{a.data.title}</a></h2>
+      <Change avant={a.data.avant} apres={a.data.apres} />
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,195 @@
+{
+  "introduction": "Les fondamentaux du produit d’abord, puis ce qu’il faut ajouter quand l’IA entre en jeu.",
+  "groupes": [
+    {
+      "nom": "Stratégie et priorités",
+      "liens": [
+        {
+          "titre": "What is Good Product Strategy?",
+          "auteur": "Melissa Perri",
+          "url": "https://melissaperri.com/blog/2016/07/14/what-is-good-product-strategy",
+          "langue": "EN",
+          "pourquoi": "Une stratégie fixe des résultats à atteindre, pas une liste de fonctionnalités."
+        },
+        {
+          "titre": "OKRs and Product Roadmaps",
+          "auteur": "Roman Pichler",
+          "url": "https://www.romanpichler.com/blog/okrs-and-product-roadmaps/",
+          "langue": "EN",
+          "pourquoi": "Relier la roadmap à des objectifs issus de la stratégie."
+        }
+      ]
+    },
+    {
+      "nom": "Discovery et utilisateurs",
+      "liens": [
+        {
+          "titre": "Product Discovery Basics",
+          "auteur": "Teresa Torres",
+          "url": "https://www.producttalk.org/2021/08/product-discovery/",
+          "langue": "EN",
+          "pourquoi": "La base : décider quoi construire avant de le livrer."
+        },
+        {
+          "titre": "Story-Based Customer Interviews",
+          "auteur": "Teresa Torres",
+          "url": "https://www.producttalk.org/2024/04/story-based-customer-interviews/",
+          "langue": "EN",
+          "pourquoi": "Interroger sur des faits vécus, pas sur des intentions."
+        },
+        {
+          "titre": "How to Listen to Customers",
+          "auteur": "Ken Norton",
+          "url": "https://www.bringthedonuts.com/essays/how-to-listen-to-customers.html",
+          "langue": "EN",
+          "pourquoi": "Écouter plus large que les premiers enthousiastes."
+        }
+      ]
+    },
+    {
+      "nom": "Delivery et équipe",
+      "liens": [
+        {
+          "titre": "Painless Functional Specifications, partie 1",
+          "auteur": "Joel Spolsky",
+          "url": "https://www.joelonsoftware.com/2000/10/02/painless-functional-specifications-part-1-why-bother/",
+          "langue": "EN",
+          "pourquoi": "Une spec force à prendre les décisions avant de coder."
+        },
+        {
+          "titre": "Shape Up",
+          "auteur": "Ryan Singer",
+          "url": "https://basecamp.com/shapeup",
+          "langue": "EN",
+          "pourquoi": "Cadrer avant de construire, avec un budget de temps fixé."
+        },
+        {
+          "titre": "The Product-Minded Software Engineer",
+          "auteur": "Gergely Orosz",
+          "url": "https://blog.pragmaticengineer.com/the-product-minded-engineer/",
+          "langue": "EN",
+          "pourquoi": "Ce qu’apporte un développeur qui s’intéresse au produit."
+        },
+        {
+          "titre": "How to Work With Software Engineers",
+          "auteur": "Ken Norton",
+          "url": "https://www.bringthedonuts.com/essays/how-to-work-with-software-engineers.html",
+          "langue": "EN",
+          "pourquoi": "Sur un ton satirique, les erreurs à ne pas commettre."
+        },
+        {
+          "titre": "Solution-space taste",
+          "auteur": "Grant Slatton",
+          "url": "https://grantslatton.com/solution-space-taste",
+          "langue": "EN",
+          "pourquoi": "Reconnaître tôt une solution trop compliquée."
+        }
+      ]
+    },
+    {
+      "nom": "Mesure et posture",
+      "liens": [
+        {
+          "titre": "What is the AARRR framework?",
+          "auteur": "PostHog",
+          "url": "https://posthog.com/product-engineers/aarrr-pirate-funnel",
+          "langue": "EN",
+          "pourquoi": "Un cadre simple pour savoir quelle étape du parcours mesurer."
+        },
+        {
+          "titre": "The Tools Don’t Matter",
+          "auteur": "Ken Norton",
+          "url": "https://www.bringthedonuts.com/essays/the-tools-dont-matter/",
+          "langue": "EN",
+          "pourquoi": "Le métier tient aux compétences plus qu’aux outils."
+        }
+      ]
+    },
+    {
+      "nom": "Livres",
+      "liens": [
+        {
+          "titre": "Inspired",
+          "auteur": "Marty Cagan",
+          "langue": "livre",
+          "pourquoi": "Le rôle d’une équipe produit."
+        },
+        {
+          "titre": "Escaping the Build Trap",
+          "auteur": "Melissa Perri",
+          "langue": "livre",
+          "pourquoi": "Sortir de la logique de production de fonctionnalités."
+        },
+        {
+          "titre": "Continuous Discovery Habits",
+          "auteur": "Teresa Torres",
+          "langue": "livre",
+          "pourquoi": "Installer la discovery dans la routine."
+        },
+        {
+          "titre": "The Mom Test",
+          "auteur": "Rob Fitzpatrick",
+          "langue": "livre",
+          "pourquoi": "Poser des questions qui n’appellent pas de réponses polies."
+        },
+        {
+          "titre": "Good Strategy, Bad Strategy",
+          "auteur": "Richard Rumelt",
+          "langue": "livre",
+          "pourquoi": "Distinguer une stratégie d’une liste d’ambitions."
+        },
+        {
+          "titre": "Evidence-Guided",
+          "auteur": "Itamar Gilad",
+          "langue": "livre",
+          "pourquoi": "Décider sur des preuves quand l’incertitude est forte."
+        }
+      ]
+    },
+    {
+      "nom": "Construire et évaluer un produit IA",
+      "liens": [
+        {
+          "titre": "Building effective agents",
+          "auteur": "Anthropic",
+          "url": "https://www.anthropic.com/engineering/building-effective-agents",
+          "langue": "EN",
+          "pourquoi": "Commencer simple, et ne prendre un agent que s’il le faut."
+        },
+        {
+          "titre": "AI Evals: Everything You Need to Know",
+          "auteur": "Hamel Husain",
+          "url": "https://hamel.dev/blog/posts/evals-faq/",
+          "langue": "EN",
+          "pourquoi": "Les questions pratiques pour définir ce qu’est une réponse acceptable."
+        },
+        {
+          "titre": "People + AI Guidebook",
+          "auteur": "Google PAIR",
+          "url": "https://pair.withgoogle.com/guidebook",
+          "langue": "EN",
+          "pourquoi": "Concevoir l’expérience autour de l’utilisateur, erreurs comprises."
+        }
+      ]
+    },
+    {
+      "nom": "Cadre européen et bases",
+      "liens": [
+        {
+          "titre": "AI Act : cadre et calendrier",
+          "auteur": "Commission européenne",
+          "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+          "langue": "EN",
+          "pourquoi": "La source officielle pour les dates et les niveaux de risque."
+        },
+        {
+          "titre": "Elements of AI",
+          "auteur": "Elements of AI Belgique",
+          "url": "https://www.elementsofai.be/",
+          "langue": "FR / NL",
+          "pourquoi": "Un cours gratuit pour poser le vocabulaire avec son équipe."
+        }
+      ]
+    }
+  ]
+}
